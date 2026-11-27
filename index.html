@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIB Academy | Теоретический экзамен (2 → 3 ранг) — Majestic RP Chicago</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #06090f;
+      color: #e5e7eb;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .fib-border {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .fib-text {
+      color: #38bdf8;
+    }
+    .fib-bg {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    }
+    .fib-bg:hover {
+      background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+    }
+    .card-bg {
+      background: rgba(11, 16, 26, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: rgba(56, 189, 248, 0.65);
+      background-color: rgba(14, 165, 233, 0.08);
+    }
+    .option-selected {
+      border-color: #38bdf8 !important;
+      background-color: rgba(14, 165, 233, 0.16) !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 0 20px rgba(14, 165, 233, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- TOP BAR -->
+  <header class="border-b border-slate-800/90 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-lg border fib-border bg-slate-950 flex items-center justify-center shadow-lg shadow-sky-500/10">
+          <svg class="w-6 h-6 fib-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 5.5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5.5L12 2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4L12 8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-wider text-white text-sm sm:text-base">FEDERAL INVESTIGATION BUREAU</span>
+            <span class="hidden sm:inline-block text-[10px] mono px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 fib-text">MAJESTIC RP • CHICAGO</span>
+          </div>
+          <p class="text-xs text-slate-400">Отдел кадров и профессиональной подготовки • Аттестация агентов</p>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <div class="text-[11px] mono text-slate-500 uppercase">Допуск</div>
+        <div class="text-xs sm:text-sm font-bold mono fib-text">RANK 2 → RANK 3</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+    <div class="w-full max-w-3xl">
+
+      <!-- SCREEN 1: BRIEFING / HOME -->
+      <section id="screen-home" class="card-bg border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl shadow-sky-950/30">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/60 border border-sky-500/30 text-xs mono text-sky-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+          СИСТЕМА ТЕСТИРОВАНИЯ FIB АКТИВНА • СЕРВЕР CHICAGO
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
+          Теоретический экзамен <span class="fib-text">FIB</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+          Обязательная квалификационная проверка знаний Уголовного и Процессуального кодексов штата San Andreas (Majestic RP — Chicago) для повышения сотрудников со <strong class="text-slate-200">2-го на 3-й порядковый ранг</strong>.
+        </p>
+
+        <!-- Stats grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-8">
+          <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-4">
+            <div class="text-xs text-slate-500 mono uppercase mb-1">Всего вопросов</div>
+            <div class="text-2xl font-extrabold text-white mono">20</div>
+            <div class="text-xs text-slate-400 mt-1">10 по УК SA • 10 по ПК SA</div>
+          </div>
+          <div class="bg-slate-950/90 border fib-border rounded-xl p-4 shadow-inner shadow-sky-500/5">
+            <div class="text-xs text-slate-500 mono uppercase mb-1">Проходной порог</div>
+            <div class="text-2xl font-extrabold fib-text mono">12 / 20</div>
+            <div class="text-xs text-slate-400 mt-1">Минимум 60% верных ответов</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-4">
+            <div class="text-xs text-slate-500 mono uppercase mb-1">Повышение</div>
+            <div class="text-2xl font-extrabold text-white mono">2 → 3</div>
+            <div class="text-xs text-slate-400 mt-1">Отчёт в спецсвязь (Discord)</div>
+          </div>
+        </div>
+
+        <!-- Agent identification -->
+        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-5 mb-7">
+          <h2 class="text-xs font-bold mono uppercase tracking-wider text-sky-400/90 mb-4">Идентификация сотрудника</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="agent-name" class="block text-xs text-slate-400 mb-1.5">Имя и Фамилия (IC) <span class="text-red-400">*</span></label>
+              <input id="agent-name" type="text" placeholder="Например: Kenzo Montek"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition" />
+            </div>
+            <div>
+              <label for="agent-id" class="block text-xs text-slate-400 mb-1.5">Static ID <span class="text-red-400">*</span></label>
+              <input id="agent-id" type="text" placeholder="Например: 241275"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white mono placeholder-slate-500 focus:outline-none focus:border-sky-400 transition" />
+            </div>
+          </div>
+          <p id="form-error" class="text-red-400 text-xs mt-2.5 hidden">Заполните Имя Фамилию и Static ID перед началом экзамена.</p>
+        </div>
+
+        <button onclick="startExam()"
+          class="w-full fib-bg text-slate-950 font-extrabold py-3.5 px-6 rounded-xl text-sm sm:text-base tracking-wide uppercase transition shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer">
+          <span>Начать экзамен</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- SCREEN 2: QUIZ -->
+<section id="screen-quiz" class="hidden card-bg border border-slate-800 rounded-2xl p-6 sm:p-9 shadow-2xl shadow-sky-950/30">
+        <!-- Header progress -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-800">
+          <div>
+            <span class="text-xs mono text-slate-500 uppercase">Агент:</span>
+            <span id="hud-agent" class="text-xs sm:text-sm font-semibold text-white ml-1"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="hud-category" class="text-[11px] mono px-2.5 py-1 rounded bg-sky-950/70 border border-sky-500/30 text-sky-300"></span>
+            <span class="text-xs sm:text-sm font-bold mono fib-text">
+              Вопрос <span id="hud-current">1</span> / 20
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mb-7">
+          <div id="progress-bar" class="h-full fib-bg transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <!-- Question text -->
+        <div class="mb-6">
+          <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug"></h2>
+        </div>
+
+        <!-- Options -->
+        <div id="options-container" class="space-y-3 mb-8"></div>
+
+        <!-- Navigation -->
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+          <button id="btn-prev" onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 text-sm font-medium transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+            ← Назад
+          </button>
+
+          <button id="btn-next" onclick="nextQuestion()"
+            class="px-6 py-2.5 rounded-xl fib-bg text-slate-950 font-extrabold text-sm transition disabled:opacity-40 disabled:pointer-events-none cursor-pointer shadow-md shadow-sky-500/15">
+            Следующий вопрос →
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULTS -->
+      <section id="screen-result" class="hidden card-bg border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl shadow-sky-950/30">
+        <div class="text-center mb-8">
+          <div id="result-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mono uppercase tracking-wider mb-4"></div>
+          <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-2"></h2>
+          <p id="result-subtitle" class="text-sm text-slate-400 max-w-lg mx-auto"></p>
+        </div>
+
+        <!-- Score summary -->
+        <div class="grid grid-cols-3 gap-3 mb-7">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+            <div class="text-xs text-slate-500 mono uppercase">Набрано</div>
+            <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-white mono mt-1"></div>
+          </div>
+          <div class="bg-slate-950 border fib-border rounded-xl p-4 text-center">
+            <div class="text-xs text-slate-500 mono uppercase">Минимум</div>
+            <div class="text-2xl sm:text-3xl font-extrabold fib-text mono mt-1">12</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+            <div class="text-xs text-slate-500 mono uppercase">Процент</div>
+            <div id="res-percent" class="text-2xl sm:text-3xl font-extrabold text-white mono mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Discord Report Box -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs mono uppercase text-slate-400 font-semibold">Отчёт для канала повышения (Discord)</span>
+            <button onclick="copyReport()" id="copy-btn"
+class="text-xs mono px-3 py-1 rounded bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-500/40 transition cursor-pointer">
+              Скопировать отчёт
+            </button>
+          </div>
+          <pre id="discord-report" class="text-xs mono text-slate-300 whitespace-pre-wrap bg-black/50 p-3 rounded-lg border border-slate-900 select-all"></pre>
+        </div>
+
+        <!-- Review answers toggle -->
+        <div class="mb-7">
+          <button onclick="toggleReview()"
+            class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-medium text-slate-300 transition cursor-pointer">
+            Показать разбор ответов (20 вопросов)
+          </button>
+          <div id="review-list" class="hidden mt-4 space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="restartExam()"
+            class="w-full py-3 px-5 rounded-xl border border-slate-700 hover:border-sky-400/60 text-white font-semibold text-sm transition cursor-pointer">
+            Пройти экзамен заново
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-900 py-4 text-center text-xs text-slate-600 mono">
+    FEDERAL INVESTIGATION BUREAU • MAJESTIC RP (CHICAGO) • INTERNAL TRAINING PORTAL
+  </footer>
+
+  <script>
+    // =========================================================================
+    // БАЗА ВОПРОСОВ: MAJESTIC RP (CHICAGO)
+    // 1–10: Уголовный кодекс штата San Andreas
+    // 11–20: Процессуальный кодекс штата San Andreas
+    // =========================================================================
+    const QUESTIONS = [
+      // --- БЛОК 1: УГОЛОВНЫЙ КОДЕКС (1–10) ---
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 17.1 (R/F) (S) Уголовного кодекса штата San Andreas?",
+        options: [
+          "Посягательство на жизнь сотрудника государственной организации, находящегося при исполнении должностных обязанностей (карается изъятием лицензии на оружие)",
+          "Оскорбление сотрудника (-ов) государственной структуры при исполнении им (-ими) своих служебных обязанностей",
+          "Неповиновение законному требованию или приказу правомочного лица согласно Законодательной Базе",
+          "Умышленное или неоднократное нанесение телесных повреждений гражданскому лицу"
+        ],
+        correct: 0
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 17.3 (R/F) Уголовного кодекса штата San Andreas?",
+        options: [
+          "Неповиновение законному требованию или приказу, распоряжению правомочного лица",
+          "Оскорбление сотрудника (-ов) государственной структуры, при исполнении им (-ими) своих служебных обязанностей",
+          "Посягательство на жизнь сотрудника государственной организации при исполнении должностных обязанностей",
+          "Незаконное проникновение или нахождение на закрытой территории государственной организации"
+        ],
+        correct: 1
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 17.6 (R/F) Уголовного кодекса штата San Andreas?",
+        options: [
+          "Неправомерное завладение автомобилем или иным транспортным средством",
+          "Оскорбление сотрудника государственной структуры при исполнении им служебных обязанностей",
+          "Неповиновение законному требованию или приказу, распоряжению правомочного лица обладающего такими правами согласно Законодательной Базе",
+          "Сексуальное домогательство, связанное с использованием явного или скрытого сексуального подтекста"
+        ],
+        correct: 2
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 10.6 (R/F) Уголовного кодекса штата San Andreas?",
+        options: [
+"Умышленное или неоднократное нанесение телесных повреждений",
+          "Незаконное проникновение или нахождение на закрытой территории в соответствии с законом «О государственных территориях»",
+          "Неповиновение законному требованию или приказу правомочного лица",
+          "Неправомерное завладение автомобилем или иным транспортным средством, равно как передвижение на транспортном средстве находящемся в угоне, как с целью хищения, так и без"
+        ],
+        correct: 3
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 12.6.1 (R/F) Уголовного кодекса штата San Andreas?",
+        options: [
+          "Незаконное проникновение или нахождение на закрытой территории в соответствии с законодательством штата San-Andreas, а именно законом «О государственных территориях» штата San Andreas",
+          "Посягательство на жизнь сотрудника государственной организации при исполнении должностных обязанностей",
+          "Неправомерное завладение автомобилем или передвижение на транспортном средстве, находящемся в угоне",
+          "Умышленное или неоднократное нанесение телесных повреждений"
+        ],
+        correct: 0
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 6.1 (R) Уголовного кодекса штата San Andreas?",
+        options: [
+          "Оскорбление сотрудника государственной структуры при исполнении служебных обязанностей",
+          "Умышленное или неоднократное нанесение телесных повреждений",
+          "Неповиновение законному требованию или распоряжению правомочного лица",
+          "Сексуальное домогательство с использованием явного или скрытого сексуального подтекста"
+        ],
+        correct: 1
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Что гласит Статья 8.4 (R/F) Уголовного кодекса штата San Andreas?",
+        options: [
+          "Умышленное или неоднократное нанесение телесных повреждений",
+          "Незаконное проникновение на закрытую государственную территорию",
+          "Сексуальное домогательство, связанное с использованием явного или скрытого сексуального подтекста, включая нежелательные и неуместные обещания вознаграждения в обмен на сексуальные услуги (при отсутствии согласия жертвы)",
+          "Передвижение на транспортном средстве, находящемся в угоне"
+        ],
+        correct: 2
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Какое дополнительное наказание прямо предусмотрено диспозицией Статьи 17.1 (R/F) (S) УК SA?",
+        options: [
+          "Конфискация транспортного средства",
+          "Запрет на работу в государственных структурах сроком на 30 дней",
+          "Обязательный штраф в размере 50 000$",
+          "Изъятие лицензии на оружие"
+        ],
+        correct: 3
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Как примечание к Статье 17.3 УК SA определяет понятие «оскорбление»?",
+        options: [
+          "Унижение чести и достоинства другого лица, выраженное в неприличной или иной противоречащей общепринятым нормам морали и нравственности форме",
+          "Любой отказ гражданина выполнять устное требование сотрудника силовых структур",
+          "Публичная критика действий сотрудников государственных органов в спецсвязи",
+          "Использование ненормативной лексики в общественном месте без обращения к конкретному лицу"
+        ],
+        correct: 0
+      },
+      {
+        category: "Уголовный кодекс SA",
+        question: "Какая статья УК SA инкриминируется гражданину за передвижение на автомобиле, находящемся в угоне, даже если он заявляет, что угнал его не он и цели хищения у него не было?",
+        options: [
+          "Статья 12.6.1 УК SA",
+          "Статья 10.6 УК SA",
+          "Статья 17.6 УК SA",
+          "Статья 6.1 УК SA"
+        ],
+        correct: 1
+      },
+
+      // --- БЛОК 2: ПРОЦЕССУАЛЬНЫЙ КОДЕКС (11–20) ---
+      {
+        category: "Процессуальный кодекс SA",
+question: "На какой максимальный срок допускается задержание лица (без учёта времени исключений: допроса, ожидания адвоката, прокурора/начальства, обыска имущества) согласно Главе II ст. 1 и ст. 3 ПК SA?",
+        options: [
+          "До 30 минут",
+          "До 45 минут",
+          "До 1 часа",
+          "До 2 часов"
+        ],
+        correct: 2
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Какой срок хранения видеозаписи нарушения закона и всей процедуры задержания установлен для сотрудника правоохранительного органа (Глава II, ст. 9 ПК SA)?",
+        options: [
+          "24 часа",
+          "36 часов",
+          "72 часа",
+          "48 часов"
+        ],
+        correct: 3
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Какова строгая последовательность первых пяти шагов при задержании гражданского лица согласно Главе II ст. 5 ПК SA (при отсутствии угрозы опасности)?",
+        options: [
+          "Надеть наручники → Идентифицировать себя → Провести первичный обыск (на усмотрение) → Разъяснить причину задержания и в чём проявлялось нарушение → Зачитать Правило Миранды",
+          "Зачитать Правило Миранды → Надеть наручники → Доставить в КПЗ → Идентифицировать себя → Провести первичный обыск",
+          "Провести первичный обыск → Надеть наручники → Зачитать Правило Миранды → Разъяснить причину задержания → Идентифицировать себя",
+          "Идентифицировать себя → Разъяснить причину задержания → Зачитать Правило Миранды → Надеть наручники → Доставить в КПЗ"
+        ],
+        correct: 0
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "На какое максимальное расстояние инициатор задержания или прокурор вправе потребовать отойти окружающих от места преступления/задержания, если они мешают работе (Глава II, ст. 8, п. 2 ПК SA)?",
+        options: [
+          "Не более 5 метров",
+          "Не более 15 метров",
+          "Не более 25 метров",
+          "Не более 50 метров"
+        ],
+        correct: 1
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Сколько времени даётся задержанному на пользование телефоном с момента его предоставления для вызова частного адвоката (Глава III, ст. 2, п. 2 ПК SA)?",
+        options: [
+          "Не более 1 минуты",
+          "Не более 2 минут",
+          "Не более 3 минут",
+          "Не более 5 минут"
+        ],
+        correct: 2
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Каково время ожидания прибытия государственного адвоката после принятия им вызова и время отсутствия реагирования на вызов, после которого право на ожидание считается реализованным (Глава III, ст. 2, п. 3 ПК SA)?",
+        options: [
+          "10 минут на прибытие после принятия; 5 минут на реагирование",
+          "3 минуты на прибытие после принятия; 5 минут на реагирование",
+          "7 минут на прибытие после принятия; 2 минуты на реагирование",
+          "5 минут на прибытие после принятия; 3 минуты на реагирование"
+        ],
+        correct: 3
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Какова максимальная продолжительность конфиденциальной беседы задержанного с его адвокатом (Глава III, ст. 2, п. 4 ПК SA)?",
+        options: [
+          "Не должна превышать 5 минут",
+          "Не должна превышать 3 минут",
+          "Не должна превышать 10 минут",
+          "Время конфиденциальной беседы не ограничено"
+        ],
+        correct: 0
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Что обязан сделать сотрудник, проводящий задержание государственного служащего, если прокурор не отреагировал на первый вызов или не прибыл в течение 10 минут после принятия (Глава II, ст. 7, п. 2, прим. 2 ПК SA)?",
+        options: [
+          "Самостоятельно арестовать государственного служащего без участия прокурора",
+"Освободить задержанного и направить запись задержания и объяснения оснований в Прокуратуру штата (либо по желанию сделать второй окончательный вызов, и при отсутствии ответа — отпустить)",
+          "Удерживать задержанного в КПЗ до приезда любого сотрудника Правительства",
+          "Передать задержанного руководству FIB для вынесения приговора"
+        ],
+        correct: 1
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Что из перечисленного, согласно Главе I ст. 7 ПК SA, НЕ является процессуальным действием?",
+        options: [
+          "Личный обыск или обыск транспортного средства",
+          "Использование государственных спецсредств (тайзера, дубинки, наручников) при задержании",
+          "Использование нательной боди-камеры государственного образца (а также мегафона/спецсигналов для приоритета в дорожном движении)",
+          "Выписывание штрафов и изъятие лицензий"
+        ],
+        correct: 2
+      },
+      {
+        category: "Процессуальный кодекс SA",
+        question: "Какие сведения согласно Главе I ст. 6 п. 2 ПК SA признаются недопустимыми доказательствами?",
+        options: [
+          "Видеозапись с нательной боди-камеры сотрудника FIB при задержании",
+          "Вещественные доказательства, изъятые при законном личном обыске",
+          "Заключение эксперта или специалиста, приобщённое к материалам дела",
+          "Любая информация, полученная от подозреваемого/задержанного до того, как ему были зачитаны его права, даже при наличии аудио- или видеозаписи"
+        ],
+        correct: 3
+      }
+    ];
+
+    const PASS_SCORE = 12;
+    let currentIdx = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let agentName = "";
+    let agentId = "";
+
+    function startExam() {
+      const nameInput = document.getElementById("agent-name").value.trim();
+      const idInput = document.getElementById("agent-id").value.trim();
+      const errorEl = document.getElementById("form-error");
+
+      if (!nameInput || !idInput) {
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      errorEl.classList.add("hidden");
+
+      agentName = nameInput;
+      agentId = idInput;
+      currentIdx = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+
+      document.getElementById("hud-agent").textContent = `${agentName} [${agentId}]`;
+      document.getElementById("screen-home").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-quiz").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("hud-current").textContent = currentIdx + 1;
+      document.getElementById("hud-category").textContent = q.category;
+      document.getElementById("question-text").textContent = `${currentIdx + 1}. ${q.question}`;
+
+      const percent = ((currentIdx + 1) / QUESTIONS.length) * 100;
+      document.getElementById("progress-bar").style.width = `${percent}%`;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((optText, idx) => {
+        const isSelected = userAnswers[currentIdx] === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `option-btn w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/85 flex items-start gap-3.5 cursor-pointer ${isSelected ? "option-selected" : ""}`;
+        btn.onclick = () => selectOption(idx);
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${isSelected ? "fib-bg text-slate-950" : "bg-slate-900 text-slate-400 border border-slate-700"}">
+            ${letters[idx]}
+          </span>
+<span class="text-sm sm:text-base text-slate-200 leading-snug">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.disabled = userAnswers[currentIdx] === null;
+      nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? "Завершить экзамен ✓" : "Следующий вопрос →";
+    }
+
+    function selectOption(idx) {
+      userAnswers[currentIdx] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentIdx] === null) return;
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishExam();
+      }
+    }
+
+    function finishExam() {
+      let score = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) score++;
+      });
+
+      const passed = score >= PASS_SCORE;
+      const percent = Math.round((score / QUESTIONS.length) * 100);
+
+      document.getElementById("screen-quiz").classList.add("hidden");
+      document.getElementById("screen-result").classList.remove("hidden");
+
+      const badge = document.getElementById("result-badge");
+      const title = document.getElementById("result-title");
+      const subtitle = document.getElementById("result-subtitle");
+
+      if (passed) {
+        badge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mono uppercase tracking-wider mb-4 bg-sky-500/15 text-sky-300 border border-sky-400/35";
+        badge.textContent = "ДОПУСК ОДОБРЕН • ЭКЗАМЕН СДАН";
+        title.textContent = "Аттестация успешно пройдена";
+        subtitle.textContent = `Агент ${agentName} (${agentId}) подтвердил знание УК и ПК штата San Andreas (Chicago) для повышения со 2 на 3 ранг.`;
+      } else {
+        badge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mono uppercase tracking-wider mb-4 bg-red-500/15 text-red-400 border border-red-500/30";
+        badge.textContent = "ОТКАЗАНО • ЭКЗАМЕН НЕ СДАН";
+        title.textContent = "Недостаточно правильных ответов";
+        subtitle.textContent = `Для допуска на 3-й ранг необходимо набрать минимум ${PASS_SCORE} из 20 баллов. Повторите статьи УК и ПК SA (Chicago) и пересдайте тест.`;
+      }
+
+      document.getElementById("res-score").textContent = `${score} / 20`;
+      document.getElementById("res-percent").textContent = `${percent}%`;
+
+      const now = new Date();
+      const dateStr = now.toLocaleString("ru-RU", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+
+      const reportText =
+`[ОТЧЁТ О СДАЧЕ ТЕОРЕТИЧЕСКОГО ЭКЗАМЕНА FIB]
+• Сервер: Majestic RP | Chicago
+• Сотрудник: ${agentName} | ${agentId}
+• Аттестация: Повышение [2 → 3 ранг]
+• Результат: ${score} / 20 баллов (${percent}%)
+• Статус: ${passed ? "✅  СДАН (Допущен к повышению)" : "❌  НЕ СДАН (Требуется пересдача)"}
+• Дата и время: ${dateStr}`;
+
+      document.getElementById("discord-report").textContent = reportText;
+
+      // Build review list
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+      reviewList.classList.add("hidden");
+
+      QUESTIONS.forEach((q, idx) => {
+        const isCorrect = userAnswers[idx] === q.correct;
+        const item = document.createElement("div");
+        item.className = `p-4 rounded-xl border ${isCorrect ? "border-sky-500/30 bg-sky-950/15" : "border-red-500/30 bg-red-950/10"}`;
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs mono font-bold ${isCorrect ? "text-sky-400" : "text-red-400"}">
+              Вопрос #${idx + 1} • ${isCorrect ? "ВЕРНО" : "ОШИБКА"}
+            </span>
+<span class="text-[11px] mono text-slate-500">${q.category}</span>
+          </div>
+          <p class="text-sm font-semibold text-white mb-2">${q.question}</p>
+          <p class="text-xs text-slate-400">Ваш ответ: <span class="${isCorrect ? "text-sky-300" : "text-red-300"}">${q.options[userAnswers[idx]]}</span></p>
+          ${!isCorrect ? `<p class="text-xs text-sky-400 mt-1">Правильный ответ: ${q.options[q.correct]}</p>` : ""}
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    function toggleReview() {
+      const el = document.getElementById("review-list");
+      el.classList.toggle("hidden");
+    }
+
+    function copyReport() {
+      const text = document.getElementById("discord-report").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => {
+          btn.textContent = "Скопировать отчёт";
+        }, 2000);
+      });
+    }
+
+    function restartExam() {
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-home").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
